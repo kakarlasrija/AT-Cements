@@ -1,0 +1,143 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+.ContactBdy {
+  min-height: 100vh;
+  background: url(../Images/c1.jpg) no-repeat;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: whitesmoke;
+}
+
+.contact-section {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.contact-detail {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  margin-top: 12%;
+}
+
+.contact-info {
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  font-size: 18px;
+  margin: 5%;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-info i {
+  margin-right: 18px;
+  font-size: 25px;
+}
+
+.contact-form {
+  max-width: 700px;
+  margin-right: 50px;
+}
+
+.contact-info,
+.contact-form {
+  flex: 1;
+}
+
+.contact-form h2 {
+  color: #fff;
+  text-align: center;
+  font-size: 35px;
+  text-transform: uppercase;
+  margin-bottom: 30px;
+  opacity: 0.7;
+}
+
+.contact-form .text-box {
+  background: #000;
+  color: #fff;
+  border: none;
+  width: calc(50% - 10px);
+  height: 45px;
+  padding: 12px;
+  font-size: 15px;
+  border-radius: 5px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.contact-form .text-box:first-child {
+  margin-right: 15px;
+}
+
+.contact-form textarea {
+  background: #000;
+  color: #fff;
+  border: none;
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  min-height: 200px;
+  max-height: 400px;
+  resize: vertical;
+  border-radius: 5px;
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+  margin-bottom: 20px;
+  opacity: 0.5;
+}
+
+.contact-form .send-btn {
+  float: right;
+  background: rgb(144, 12, 63);
+  color: #fccf06;
+  border: none;
+  width: 120px;
+  height: 40px;
+  font-size: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-bottom: 20px;
+}
+
+.contact-form .send-btn:hover {
+  background: rgb(189, 16, 82);
+}
+
+@media screen and (max-width: 950px) {
+  .contact-section {
+    flex-direction: column;
+  }
+
+  .contact-info,
+  .contact-form {
+    margin: 30px 30px;
+  }
+
+  .contact-form h2 {
+    font-size: 30px;
+  }
+
+  .contact-form .text-box {
+    width: 100%;
+  }
+
+  .contact-detail {
+    text-align: center;
+    color: black;
+  }
+  .ContactBdy {
+    min-height: 100vh;
+    background: url(../Images/c1.jpg) no-repeat;
+    background-size: cover;
+    display: flex;
+  }
+}

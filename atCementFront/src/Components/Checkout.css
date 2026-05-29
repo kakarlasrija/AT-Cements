@@ -1,0 +1,70 @@
+.steppercard {
+  margin-left: 10%;
+  margin-top: 3%;
+  margin-right: 10%;
+  margin-bottom: 3%;
+}
+.modeName {
+  display: flex;
+  flex-direction: column;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+}
+
+.Data {
+  display: flex;
+  flex-direction: column;
+}
+.dataAction {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+/* <svg class="MuiSvgIcon-root MuiStepIcon-root MuiStepIcon-completed" focusable="false"  */
+
+path {
+  /* color: MediumVioletRed; */
+  /* color: darkmagenta; */
+  /* color: rgb(128, 0, 96); */
+  color: rgb(144, 12, 63);
+}
+circle {
+  /* color: darkmagenta; */
+  /* color: rgb(128, 0, 96); */
+  color: rgb(144, 12, 63);
+  /* color: MediumVioletRed; */
+}
+.spancolor {
+  color: rgb(144, 12, 63);
+}
+.button {
+  background-color: #fad87b;
+  border: none;
+  color: rgb(144, 12, 63);
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 1%;
+}
+
+.textInput {
+  padding: 20px 20px;
+  margin: 8px 0;
+  display: inline-block;
+  border: 1px solid #c71585;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+@media screen and (max-width: 650px) {
+  .steppercard {
+    display: flex;
+  }
+}

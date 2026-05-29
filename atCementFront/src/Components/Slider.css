@@ -1,0 +1,28 @@
+.brand {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  flex-direction: column;
+}
+.Sliderdata {
+  margin: 4%;
+}
+.spanClass {
+  color: rgb(88, 24, 69);
+}
+.Slider {
+  display: flex;
+  text-align: center;
+  width: 100%;
+  background: rgb(244, 196, 232);
+  background: linear-gradient(
+    135deg,
+    rgba(244, 196, 232, 1) 11%,
+    rgba(233, 230, 233, 1) 54%,
+    rgba(247, 202, 169, 1) 100%
+  );
+  flex-direction: column;
+}

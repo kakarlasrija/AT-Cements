@@ -1,0 +1,12 @@
+.CardsList {
+  height: 100%;
+  background: transparent !important;
+}
+
+@media screen and (max-width: 850px) {
+  .CardsBox {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+}

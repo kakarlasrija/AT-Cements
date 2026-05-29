@@ -1,0 +1,48 @@
+.boxView {
+  display: flex;
+  justify-content: center;
+  flex-direction: row;
+  gap: 5%;
+  padding: 5px;
+  height: fit-content;
+}
+
+.box1 {
+  display: flex;
+  height: fit-content;
+  width: fit-content;
+}
+.box2 {
+  display: flex;
+  justify-content: center;
+  text-align: left;
+  flex-direction: column;
+  height: fit-content;
+  margin: 5%;
+  width: 50vh;
+}
+
+.box1 img {
+  width: 160px;
+  height: 350px;
+  transition: 0.5s all ease-in-out;
+}
+
+.box1:hover img {
+  transform: scale(1.2);
+}
+
+@media screen and (max-width: 800px) {
+  .boxView {
+    display: flex;
+    flex-direction: column;
+    margin: 5%;
+  }
+  .box1 {
+    flex-direction: row;
+  }
+  .box2 {
+    flex-direction: column;
+    width: fit-content;
+  }
+}

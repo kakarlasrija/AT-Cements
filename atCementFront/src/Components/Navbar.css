@@ -1,0 +1,27 @@
+.pageNames {
+  display: inline-block;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+.pageNames:hover {
+  color: #f59e0b !important;
+}
+
+.pageNames:after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #f59e0b;
+  transform-origin: bottom right;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pageNames:hover:after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}

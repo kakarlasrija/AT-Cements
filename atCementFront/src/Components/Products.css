@@ -1,0 +1,72 @@
+.Products {
+  width: 100%;
+  height: fit-content;
+}
+
+.gridbox {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 2%;
+}
+
+.searchbox {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  margin: 4%;
+}
+.searchpanel {
+  justify-content: center;
+  text-align: center;
+  display: flex;
+  flex-direction: row;
+  gap: 25px;
+}
+.searchinput {
+  width: 300px;
+}
+
+.productsListbox {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: fit-content;
+}
+.productsPaper {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: fit-content;
+  /* background: rgb(247, 247, 250);
+  background: linear-gradient(
+    221deg,
+    rgba(247, 247, 250, 1) 0%,
+    rgba(207, 155, 177, 1) 75%,
+    rgba(242, 195, 214, 1) 100%,
+    rgba(150, 28, 76, 1) 100%,
+    rgba(144, 12, 63, 1) 100%
+  ); */
+}
+
+.CardsList {
+  display: flex;
+  justify-content: center;
+  padding: 5%;
+  background: rgb(247, 247, 250);
+  background: linear-gradient(
+    221deg,
+    rgba(247, 247, 250, 1) 0%,
+    rgba(207, 155, 177, 1) 75%,
+    rgba(242, 195, 214, 1) 100%,
+    rgba(150, 28, 76, 1) 100%,
+    rgba(144, 12, 63, 1) 100%
+  );
+}
+
+@media screen and (max-width: 850px) {
+  .CardsBox {
+    display: flex;
+    flex-direction: column;
+  }
+}

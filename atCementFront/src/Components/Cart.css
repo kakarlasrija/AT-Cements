@@ -1,0 +1,15 @@
+.cartEmpty {
+  text-align: center;
+  padding: 2%;
+}
+
+button.MuiButton-containedPrimary {
+  background-color: #fff5ee;
+  color: black;
+}
+
+@media screen and (min-width: 650px) {
+  .cartDetail {
+    flex-direction: column;
+  }
+}
