@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Plus } from "lucide-react";
 import { getAllProducts } from "../Services/product-service";
+import { getProductImage } from "../Utils/productImage";
 import Promotions from "./Promotions";
 import Slider from "./Slider";
 import archBright from "../Images/arch_bright.jpg";
@@ -295,11 +296,7 @@ export default function Home() {
 
         <div className="reel-track" ref={reelRef}>
           {products.map((item, idx) => {
-            const imageSrc = item.image
-              ? item.image.startsWith("http")
-                ? item.image
-                : `/images/${item.image}`
-              : "/images/plant_bright.jpg";
+            const { src: imageSrc, isPhoto } = getProductImage(item.image);
             return (
               <article
                 key={item.id}
@@ -318,7 +315,7 @@ export default function Home() {
                   <span>SKU-{String(idx + 1).padStart(2, "0")}</span>
                   <span className="reel-card__cat">{item.categoryName || "Cement"}</span>
                 </div>
-                <div className="reel-card__media">
+                <div className={`reel-card__media ${isPhoto ? "reel-card__media--photo" : ""}`}>
                   <img src={imageSrc} alt={item.name} loading="lazy" />
                 </div>
                 <div className="reel-card__foot">

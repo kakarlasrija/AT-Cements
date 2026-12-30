@@ -1,70 +1,62 @@
-/** @format */
-
-import { useEffect } from "react";
-import { createContext, useReducer } from "react";
+import { useEffect, createContext, useReducer } from "react";
 
 export const Cartcontext = createContext();
 
 export const Context = (props) => {
   const reducer = (state, action) => {
     switch (action.type) {
-      case "ADD":
-        const tempstate = state.filter((item) => action.payload.id === item.id);
-        if (tempstate.length > 0) {
-          return state;
-        } else {
-          return [...state, action.payload];
+      case "ADD": {
+        const existing = state.find((item) => action.payload.id === item.id);
+        if (existing) {
+          return state.map((item) =>
+            item.id === action.payload.id
+              ? { ...item, quantity: item.quantity + (action.payload.quantity || 1) }
+              : item
+          );
         }
+        return [...state, { ...action.payload, quantity: action.payload.quantity || 1 }];
+      }
       case "INCREASE":
-        const tempstate1 = state.map((item) => {
-          if (item.id === action.payload.id) {
-            return { ...item, quantity: item.quantity + 1 };
-          } else {
-            return item;
-          }
-        });
-        return tempstate1;
-      case "DECREASE":
-        const tempstate2 = state.map((item) => {
-          if (item.id === action.payload.id) {
-            return { ...item, quantity: item.quantity - 1 };
-          } else {
-            return item;
-          }
-        });
-        return tempstate2;
-      case "REMOVE":
-        const tempstate3 = state.filter(
-          (item) => item.id !== action.payload.id
+        return state.map((item) =>
+          item.id === action.payload.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
         );
-
-        return tempstate3;
-
+      case "DECREASE":
+        return state.map((item) =>
+          item.id === action.payload.id
+            ? { ...item, quantity: item.quantity - 1 }
+            : item
+        );
+      case "REMOVE":
+        return state.filter((item) => item.id !== action.payload.id);
+      case "CLEAR":
+        return [];
       default:
         return state;
     }
   };
 
   const getCartLocalData = () => {
-    let newCartData = localStorage.getItem("cartStorage");
-    if (newCartData === []) {
+    try {
+      const raw = localStorage.getItem("cartStorage");
+      if (!raw) return [];
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
       return [];
-    } else {
-      return JSON.parse(newCartData);
     }
   };
 
-  const initial = getCartLocalData();
-
-  const [state, dispatch] = useReducer(reducer, initial || []);
-  const info = { state, dispatch };
+  const [state, dispatch] = useReducer(reducer, undefined, getCartLocalData);
 
   useEffect(() => {
     localStorage.setItem("cartStorage", JSON.stringify(state));
-    getCartLocalData();
   }, [state]);
 
   return (
-    <Cartcontext.Provider value={info}>{props.children}</Cartcontext.Provider>
+    <Cartcontext.Provider value={{ state, dispatch }}>
+      {props.children}
+    </Cartcontext.Provider>
   );
 };

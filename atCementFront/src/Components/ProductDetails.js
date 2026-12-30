@@ -4,6 +4,7 @@ import { ArrowLeft, Minus, Plus, ShoppingBag, Truck, ShieldCheck } from "lucide-
 import { toast } from "react-toastify";
 import { Cartcontext } from "../Context/shopContext";
 import { findProduct } from "../Services/product-service";
+import { getProductImage } from "../Utils/productImage";
 import "./ProductDetails.css";
 
 export default function ProductDetails() {
@@ -56,11 +57,7 @@ export default function ProductDetails() {
     );
   }
 
-  const imageSrc = product.image
-    ? product.image.startsWith("http")
-      ? product.image
-      : `/images/${product.image}`
-    : "/images/hero_concrete_plant.jpg";
+  const { src: imageSrc, isPhoto } = getProductImage(product.image);
 
   const lineTotal = (Number(product.price) || 0) * qty;
 
@@ -85,7 +82,7 @@ export default function ProductDetails() {
       </div>
 
       <div className="wrap detail-grid">
-        <div className="detail-media">
+        <div className={`detail-media ${isPhoto ? "detail-media--photo" : ""}`}>
           <img src={imageSrc} alt={product.name} />
         </div>
 

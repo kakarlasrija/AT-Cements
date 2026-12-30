@@ -41,7 +41,8 @@ export default function Footer() {
               <li><Link to="/products">Cement catalog</Link></li>
               <li><Link to="/about">Operations & heritage</Link></li>
               <li><Link to="/contact">Dispatch & FAQ</Link></li>
-              <li><Link to="/orderStatus">Order receipt</Link></li>
+              <li><Link to="/orders">Order history</Link></li>
+              <li><Link to="/orderStatus">Latest receipt</Link></li>
             </ul>
           </div>
 

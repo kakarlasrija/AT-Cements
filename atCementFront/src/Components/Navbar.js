@@ -7,6 +7,7 @@ import "./Navbar.css";
 const desktopPages = [
   { name: "Home", path: "/" },
   { name: "Catalog", path: "/products" },
+  { name: "Orders", path: "/orders" },
   { name: "About", path: "/about" },
   { name: "Contact", path: "/contact" },
 ];

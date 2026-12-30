@@ -61,6 +61,16 @@
   mix-blend-mode: multiply;
 }
 
+.detail-media--photo {
+  padding: 0;
+  overflow: hidden;
+}
+
+.detail-media--photo img {
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
 .detail-info {
   display: flex;
   flex-direction: column;

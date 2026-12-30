@@ -14,6 +14,7 @@ import { ToastContainer } from "react-toastify";
 import ProductDetails from "./Components/ProductDetails";
 import Cart from "./Components/Cart";
 import OrderStatus from "./Components/OrderStatus";
+import OrderHistory from "./Components/OrderHistory";
 import ChatAssistant from "./Components/ChatAssistant";
 
 export default function App() {
@@ -34,6 +35,8 @@ export default function App() {
           <Route path="checkout" element={<Checkout />} />
           <Route path="cart" element={<Cart />} />
           <Route path="products/:productId" element={<ProductDetails />} />
+          <Route path="orders" element={<OrderHistory />} />
+          <Route path="orders/:orderId" element={<OrderStatus />} />
           <Route path="orderStatus" element={<OrderStatus />} />
         </Routes>
       </main>

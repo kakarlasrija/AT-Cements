@@ -43,6 +43,15 @@
   transition: transform var(--t-base) var(--ease);
 }
 
+.product-card__media--photo {
+  padding: 0;
+}
+
+.product-card__media--photo img {
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
 .product-card:hover .product-card__media img {
   transform: scale(1.04);
 }

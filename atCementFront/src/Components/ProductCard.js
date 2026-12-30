@@ -1,16 +1,12 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
+import { getProductImage } from "../Utils/productImage";
 import "./ProductCard.css";
 
 export default function ProductCard({ data }) {
   const navigate = useNavigate();
-
-  const imageSrc = data.image
-    ? data.image.startsWith("http")
-      ? data.image
-      : `/images/${data.image}`
-    : "/images/hero_concrete_plant.jpg";
+  const { src: imageSrc, isPhoto } = getProductImage(data.image);
 
   return (
     <article
@@ -26,7 +22,7 @@ export default function ProductCard({ data }) {
       }}
       aria-label={`View ${data.name}`}
     >
-      <div className="product-card__media">
+      <div className={`product-card__media ${isPhoto ? "product-card__media--photo" : ""}`}>
         <img src={imageSrc} alt={data.name} loading="lazy" />
         <span className="product-card__stock mono">
           {data.bagQuantity ? `${data.bagQuantity} in stock` : "50 kg"}

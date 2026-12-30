@@ -294,6 +294,15 @@
   mix-blend-mode: multiply;
 }
 
+.reel-card__media--photo {
+  padding: 0;
+}
+
+.reel-card__media--photo img {
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
 .reel-card__foot {
   flex: 1;
   padding: 16px;
