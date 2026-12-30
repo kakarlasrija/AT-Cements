@@ -1,122 +1,67 @@
-import * as React from "react";
-import List from "@mui/material/List";
-import ListItem from "@mui/material/ListItem";
-import ListItemText from "@mui/material/ListItemText";
-import ListItemAvatar from "@mui/material/ListItemAvatar";
-import Avatar from "@mui/material/Avatar";
-import PersonIcon from "@mui/icons-material/Person";
-import PhoneAndroidIcon from "@mui/icons-material/PhoneAndroid";
-import ApartmentIcon from "@mui/icons-material/Apartment";
-import MailIcon from "@mui/icons-material/Mail";
-import Divider from "@mui/material/Divider";
-import PaymentIcon from "@mui/icons-material/Payment";
-import Paper from "@mui/material/Paper";
+import React from "react";
 import { useNavigate } from "react-router-dom";
+import { Check, ArrowRight } from "lucide-react";
 import { doRefresh } from "../Auth/auth";
+import "./OrderStatus.css";
 
 export default function OrderStatus() {
-  let orderData = localStorage.getItem("orderData");
-  let data = JSON.parse(orderData);
-  console.log([data.address1, data.pincode, data.country]);
-
   const navigate = useNavigate();
+  const raw = localStorage.getItem("orderData");
+  const data = raw ? JSON.parse(raw) : {};
 
   const backToHome = () => {
     localStorage.removeItem("orderData");
     localStorage.removeItem("cartStorage");
-    navigate("../Home");
+    navigate("../home");
     doRefresh();
   };
 
   return (
-    <>
-      <Paper
-        className="productsPaper"
-        elevation={24}
-        style={{
-          flexDirection: "column",
-          justifyContent: "center",
-          textAlign: "center",
-          alignItems: "center",
-        }}
-      >
-        <h1>Order Details</h1>
-        <List
-          sx={{
-            width: "100%",
-            maxWidth: 360,
-            bgcolor: "background.paper",
-          }}
-        >
-          <ListItem>
-            <ListItemAvatar>
-              <Avatar>
-                <PersonIcon />
-              </Avatar>
-            </ListItemAvatar>
-            <ListItemText primary="Name" secondary={data.name} />
-          </ListItem>
-          <Divider variant="inset" component="li" />
-          <ListItem>
-            <ListItemAvatar>
-              <Avatar>
-                <PhoneAndroidIcon />
-              </Avatar>
-            </ListItemAvatar>
-            <ListItemText primary="Phone Number" secondary={data.phoneNumber} />
-          </ListItem>
-          <Divider variant="inset" component="li" />
-          <ListItem>
-            <ListItemAvatar>
-              <Avatar>
-                <MailIcon />
-              </Avatar>
-            </ListItemAvatar>
-            <ListItemText primary="Mail" secondary={data.emailAddress} />
-          </ListItem>
-          <Divider variant="inset" component="li" />
-          <ListItem>
-            <ListItemAvatar>
-              <Avatar>
-                <ApartmentIcon />
-              </Avatar>
-            </ListItemAvatar>
-            <ListItemText
-              primary="Address"
-              secondary={[
-                data.address1,
-                ", ",
-                data.pincode,
-                ", ",
-                data.country,
-              ]}
-            />
-          </ListItem>
-          <Divider variant="inset" component="li" />
+    <div className="receipt-page">
+      <div className="wrap receipt-wrap">
+        <div className="receipt-card">
+          <div className="receipt-card__head">
+            <span className="spec-tag spec-tag--dark-emerald">
+              <Check size={12} strokeWidth={2.5} />
+              Scheduled
+            </span>
+            <h1>Dispatch receipt</h1>
+            <p>Your wholesale order details have been saved for terminal dispatch.</p>
+          </div>
 
-          <ListItem>
-            <ListItemAvatar>
-              <Avatar>
-                <PaymentIcon />
-              </Avatar>
-            </ListItemAvatar>
-            <ListItemText primary="Payment" secondary={data.payment} />
-          </ListItem>
-        </List>
+          <dl className="receipt-rows">
+            <div>
+              <dt>Customer name</dt>
+              <dd>{data.name || "Not provided"}</dd>
+            </div>
+            <div>
+              <dt>Phone number</dt>
+              <dd className="mono">{data.phoneNumber || "Not provided"}</dd>
+            </div>
+            <div>
+              <dt>Email address</dt>
+              <dd>{data.emailAddress || "Not provided"}</dd>
+            </div>
+            <div>
+              <dt>Delivery address</dt>
+              <dd>
+                {[data.address1, data.pincode, data.country].filter(Boolean).join(", ") || "Not provided"}
+              </dd>
+            </div>
+            <div>
+              <dt>Payment method</dt>
+              <dd className="mono">{data.payment ? data.payment.toUpperCase() : "Not provided"}</dd>
+            </div>
+          </dl>
 
-        <button
-          className="button"
-          variant="contained"
-          type="submit"
-          color="buttoncolor"
-          onClick={backToHome}
-          style={{
-            margin: "3%",
-          }}
-        >
-          Continue Shopping
-        </button>
-      </Paper>
-    </>
+          <div className="receipt-card__foot">
+            <button type="button" className="btn-primary summary-cta" onClick={backToHome}>
+              Return to catalog
+              <ArrowRight size={16} strokeWidth={1.6} />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

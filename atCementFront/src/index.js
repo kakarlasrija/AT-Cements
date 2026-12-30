@@ -1,5 +1,6 @@
 import React from "react";
 import ReactDOM from "react-dom";
+import "react-toastify/dist/ReactToastify.css";
 import "./index.css";
 import App from "./App";
 import { BrowserRouter } from "react-router-dom";
@@ -12,54 +13,34 @@ const root = document.getElementById("root");
 
 const theme = createTheme({
   palette: {
-    mode: "dark",
+    mode: "light",
     primary: {
-      main: "#f59e0b", // Amber Gold
-      contrastText: "#0b0f19",
+      main: "#b8f22e",
+      contrastText: "#1a1c1b",
     },
     secondary: {
-      main: "#10b981", // Emerald green
+      main: "#222523",
+      contrastText: "#e0e2df",
+    },
+    error: {
+      main: "#b83a24",
     },
     background: {
-      default: "#0b0f19",
-      paper: "#161c2d",
+      default: "#d6d8d5",
+      paper: "#e0e2df",
     },
     text: {
-      primary: "#f8fafc",
-      secondary: "#94a3b8",
+      primary: "#1a1c1b",
+      secondary: "#393d3a",
     },
+    divider: "rgba(26, 28, 27, 0.16)",
   },
   typography: {
-    fontFamily: "'Plus Jakarta Sans', sans-serif",
-    h1: { fontFamily: "'Outfit', sans-serif" },
-    h2: { fontFamily: "'Outfit', sans-serif" },
-    h3: { fontFamily: "'Outfit', sans-serif" },
-    h4: { fontFamily: "'Outfit', sans-serif" },
-    h5: { fontFamily: "'Outfit', sans-serif" },
-    h6: { fontFamily: "'Outfit', sans-serif" },
+    fontFamily: '"Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif',
+    button: { textTransform: "none", fontWeight: 600 },
   },
-  components: {
-    MuiButton: {
-      styleOverrides: {
-        root: {
-          borderRadius: 8,
-          textTransform: "none",
-          fontWeight: 600,
-          padding: "10px 24px",
-          transition: "all 0.2s ease-in-out",
-        },
-      },
-    },
-    MuiCard: {
-      styleOverrides: {
-        root: {
-          borderRadius: 12,
-          backgroundColor: "#161c2d",
-          backgroundImage: "none",
-          border: "1px solid rgba(255, 255, 255, 0.08)",
-        },
-      },
-    },
+  shape: {
+    borderRadius: 4,
   },
 });
 

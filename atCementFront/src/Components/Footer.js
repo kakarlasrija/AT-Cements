@@ -1,134 +1,84 @@
-import React from "react";
-import { makeStyles } from "@material-ui/core/styles";
-import Grid from "@material-ui/core/Grid";
-import Typography from "@material-ui/core/Typography";
-import Link from "@material-ui/core/Link";
-import TextField from "@mui/material/TextField";
-import Button from "@mui/material/Button";
-
-const useStyles = makeStyles((theme) => ({
-  footer: {
-    backgroundColor: "#900C3F",
-    padding: theme.spacing(6),
-  },
-}));
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import { toast } from "react-toastify";
+import "./Footer.css";
 
 export default function Footer() {
-  const classes = useStyles();
+  const [email, setEmail] = useState("");
+
+  const handleSubscribe = (e) => {
+    e.preventDefault();
+    if (!email.trim()) return;
+    toast.success("Rate alerts subscription noted.");
+    setEmail("");
+  };
 
   return (
-    <footer className={classes.footer}>
-      <Grid container my={4} spacing={3}>
-        <Grid item xs={12} sm={6} md={3}>
-          <Typography style={{ color: "#FFC300" }} variant="h6">
-            <b>
-              <i>AT Cements Store</i>
-            </b>
-          </Typography>
-          <Typography style={{ color: "#FFC0CB" }} variant="subtitle1">
-            <p>Buy Cement Online at Best Price in Hyderabad.</p>
-            <p>We Supply all known brand cement at wholesale price.</p>
-          </Typography>
-        </Grid>
-        <Grid item xs={12} sm={6} md={3}>
-          <Typography
-            variant="h6"
-            style={{ color: "rgb(246,233,241" }}
-            gutterBottom
-          >
-            <b>Help</b>
-          </Typography>
-          <Link href="#" variant="subtitle1" style={{ color: "#FFC0CB" }}>
-            My Account
-          </Link>
-          <br />
+    <footer className="site-footer">
+      <div className="wrap">
+        <div className="site-footer__grid">
+          <div className="site-footer__brand">
+            <div className="brand-mark">
+              <svg width="24" height="24" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="10" height="22" rx="1.5" fill="#B8F22E" />
+                <rect x="14" y="10" width="10" height="14" rx="1.5" fill="#D6D8D5" />
+                <rect x="14" y="2" width="10" height="6" rx="1" fill="#4B504C" />
+              </svg>
+              <span className="brand-mark__text">AT Cements</span>
+            </div>
+            <p className="site-footer__desc">
+              Direct-from-mill wholesale cement supply for residential, commercial, and infrastructure contractors across Telangana, Andhra Pradesh, and Tamil Nadu.
+            </p>
+            <div className="site-footer__meta mono">
+              <span>Hyderabad · Vizag · Chennai</span>
+            </div>
+          </div>
 
-          <Link
-            href="/contact"
-            variant="subtitle1"
-            style={{ color: "#FFC0CB" }}
-          >
-            Contact us
-          </Link>
+          <div className="site-footer__col">
+            <h4>Directory</h4>
+            <ul>
+              <li><Link to="/products">Cement catalog</Link></li>
+              <li><Link to="/about">Operations & heritage</Link></li>
+              <li><Link to="/contact">Dispatch & FAQ</Link></li>
+              <li><Link to="/orderStatus">Order receipt</Link></li>
+            </ul>
+          </div>
 
-          <br />
-          <Link href="#" variant="subtitle1" style={{ color: "#FFC0CB" }}>
-            Terms & Conditions
-          </Link>
+          <div className="site-footer__col">
+            <h4>Account</h4>
+            <ul>
+              <li><Link to="/login">Sign in</Link></li>
+              <li><Link to="/signUp">Create contractor account</Link></li>
+              <li><Link to="/cart">Bulk cart</Link></li>
+              <li><Link to="/checkout">Checkout</Link></li>
+            </ul>
+          </div>
 
-          <br />
-          <Link href="#" variant="subtitle1" style={{ color: "#FFC0CB" }}>
-            FAQ
-          </Link>
-        </Grid>
+          <div className="site-footer__col">
+            <h4>Terminal rate alerts</h4>
+            <p className="site-footer__note">
+              Monthly ex-mill rate sheets for OPC 53, PPC, and slag variants.
+            </p>
+            <form className="site-footer__form" onSubmit={handleSubscribe}>
+              <input
+                type="email"
+                required
+                aria-label="Email address for rate alerts"
+                placeholder="Work email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <button type="submit" aria-label="Subscribe to rate alerts">
+                <ArrowRight size={16} strokeWidth={1.6} />
+              </button>
+            </form>
+          </div>
+        </div>
 
-        <Grid item xs={12} sm={6} md={3}>
-          <Typography
-            variant="h6"
-            style={{ color: "rgb(246,233,241" }}
-            gutterBottom
-          >
-            <b>Links</b>
-          </Typography>
-
-          <Link href="/about" variant="subtitle1" style={{ color: "#FFC0CB" }}>
-            About us
-          </Link>
-          <br />
-          <Link href="#" variant="subtitle1" style={{ color: "#FFC0CB" }}>
-            Cement Offers
-          </Link>
-          <br />
-          <Link href="#" variant="subtitle1" style={{ color: "#FFC0CB" }}>
-            Latest news
-          </Link>
-        </Grid>
-
-        <Grid item xs={12} sm={6} md={3}>
-          <Link
-            href="#"
-            variant="subtitle1"
-            style={{ color: "rgb(246,233,241" }}
-          >
-            <b>Subscribe for the Latest News</b>
-          </Link>
-          <br />
-          <br />
-
-          <TextField
-            style={{ borderColor: "whitesmoke", color: "#FFFFFF" }}
-            id="outlined-textarea"
-            label="Email "
-            placeholder="Placeholder"
-            multiline
-          />
-          <br />
-          <br />
-
-          <Button
-            style={{
-              borderRadius: 35,
-              backgroundColor: "#FFC300",
-              padding: "18px 36px",
-              fontSize: "10px",
-              color: "#FFFFFF",
-            }}
-            variant="contained"
-          >
-            Subscribe
-          </Button>
-        </Grid>
-      </Grid>
-      <br />
-      <hr />
-      <div>
-        <div style={{ color: "rgb(246,233,241" }}>
-          © 2023 Copyright:{" "}
-          <span>
-            <b>
-              <i>AtCementsStore.com</i>
-            </b>
-          </span>
+        <div className="site-footer__bottom">
+          <span>© {new Date().getFullYear()} AT Cements Wholesale</span>
+          <span className="mono">IS 12269 · IS 1489 · IS 455</span>
         </div>
       </div>
     </footer>

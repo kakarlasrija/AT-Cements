@@ -23,6 +23,12 @@ public class DatabaseSeeder implements CommandLineRunner {
     @Autowired
     private ProductRepository productRepository;
 
+    @Autowired
+    private com.atcements.backend.Repository.UserRepository userRepository;
+
+    @Autowired
+    private org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
+
     @Override
     public void run(String... args) throws Exception {
         // 1. Seed Roles
@@ -30,6 +36,27 @@ public class DatabaseSeeder implements CommandLineRunner {
             roleRepository.save(new Role(ERole.ROLE_USER));
             roleRepository.save(new Role(ERole.ROLE_ADMIN));
             System.out.println("Seeded database roles: ROLE_USER and ROLE_ADMIN");
+        }
+
+        // 1b. Seed default User (admin/password123)
+        if (userRepository.count() == 0) {
+            Role adminRole = roleRepository.findByName(ERole.ROLE_ADMIN).orElseThrow();
+            Role userRole = roleRepository.findByName(ERole.ROLE_USER).orElseThrow();
+            Set<Role> roles = new HashSet<>();
+            roles.add(adminRole);
+            roles.add(userRole);
+            
+            User adminUser = new User(
+                null, 
+                "admin", 
+                "admin@atcements.com", 
+                passwordEncoder.encode("password123"), 
+                9876543210L, 
+                "AT Cements Corporate Office, Hyderabad", 
+                roles
+            );
+            userRepository.save(adminUser);
+            System.out.println("Seeded default admin user: admin / password123");
         }
 
         // 2. Seed Categories

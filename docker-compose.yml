@@ -42,7 +42,7 @@ services:
     container_name: atcements-frontend
     restart: always
     ports:
-      - "3000:80"
+      - "8085:80"
     depends_on:
       - backend
 

@@ -1,0 +1,219 @@
+.desk-widget {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 950;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.desk-toggle {
+  height: 46px;
+  padding: 0 18px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--rule-dark-strong);
+  background-color: var(--gunmetal-deep);
+  color: var(--ink-light);
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow-float);
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.desk-toggle:hover {
+  background-color: var(--lime);
+  border-color: var(--lime);
+  color: var(--gunmetal-deep);
+  transform: translateY(-1px);
+}
+
+.desk-panel {
+  width: 360px;
+  max-width: calc(100vw - 32px);
+  height: 480px;
+  max-height: calc(100vh - 120px);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  background-color: var(--zinc-card);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.desk-panel__head {
+  padding: 14px 16px;
+  background-color: var(--gunmetal-deep);
+  color: var(--ink-light);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.desk-panel__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-light);
+}
+
+.desk-panel__sub {
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--ink-light-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.desk-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--lime);
+}
+
+.desk-close {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: transparent;
+  color: var(--ink-light-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.desk-close:hover {
+  background-color: var(--gunmetal-elevated);
+  color: var(--ink-light);
+}
+
+.desk-messages {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background-color: var(--zinc-page);
+}
+
+.desk-msg {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 88%;
+}
+
+.desk-msg--bot {
+  align-self: flex-start;
+}
+
+.desk-msg--user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+
+.desk-msg__bubble {
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid var(--rule);
+  background-color: var(--zinc-card);
+  color: var(--ink-dark);
+}
+
+.desk-msg--user .desk-msg__bubble {
+  background-color: var(--gunmetal-deep);
+  border-color: var(--gunmetal-deep);
+  color: var(--ink-light);
+}
+
+.desk-msg__time {
+  font-size: 10px;
+  color: var(--ink-muted);
+}
+
+.desk-topics {
+  padding: 10px 16px;
+  border-top: 1px solid var(--rule);
+  background-color: var(--zinc-surface);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.desk-topic-btn {
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--rule-strong);
+  background-color: var(--zinc-card);
+  color: var(--ink-dark);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.desk-topic-btn:hover {
+  border-color: var(--lime-text);
+  background-color: var(--lime-soft);
+}
+
+.desk-input-row {
+  display: flex;
+  border-top: 1px solid var(--rule);
+  background-color: var(--zinc-card);
+}
+
+.desk-input-row input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: none;
+  background: transparent;
+  color: var(--ink-dark);
+  font-size: 13px;
+  outline: none;
+}
+
+.desk-input-row input::placeholder {
+  color: var(--ink-muted);
+}
+
+.desk-input-row button {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-left: 1px solid var(--rule);
+  background-color: var(--lime);
+  color: var(--gunmetal-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.desk-input-row button:disabled {
+  background-color: var(--zinc-surface);
+  color: var(--ink-muted);
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .desk-widget {
+    right: 16px;
+    bottom: 16px;
+  }
+}

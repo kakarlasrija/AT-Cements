@@ -1,32 +1,180 @@
-.about {
-  display: flex;
-  width: 100%;
-  justify-content: center;
+.about-page {
+  background-color: var(--zinc-page);
+}
+
+.about-page .section {
+  padding: 72px 0;
+  background-color: var(--zinc-page);
+  border-bottom: 1px solid var(--rule);
+}
+
+.about-page .section--dark {
+  background-color: var(--gunmetal);
+  color: var(--ink-light);
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.about-hero {
+  background-color: var(--zinc-surface);
+  border-bottom: 1px solid var(--rule);
+  padding: 64px 0;
+}
+
+.about-hero__inner {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 48px;
   align-items: center;
+}
+
+.about-hero__copy {
+  display: flex;
   flex-direction: column;
-  background-image: url("../Images/aboutcement.jpg");
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
+  align-items: flex-start;
+  gap: 18px;
 }
-.aboutHeader{
-    margin-top: 30px;
-    color: #ffffff;
+
+.about-hero__copy h1 {
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  letter-spacing: -0.025em;
+  color: var(--ink-dark);
 }
-.store{
-    font-size: large;
-    color: #FFD700;
+
+.about-hero__copy p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-body);
+  max-width: 520px;
 }
-.details {
-  margin: 3%;
-  background-color: #ffffff;
-  opacity: 0.7;
+
+.about-hero__stats {
+  width: 100%;
+  margin-top: 8px;
+  padding-top: 20px;
+  border-top: 1px solid var(--rule-strong);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
 }
-.content {
-  margin: 3%;
+
+.about-hero__stats>div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-.content p h4 {
-  margin: 2%;
-  font-weight: bold;
-  color: #000000;
+
+.about-hero__stats .mono {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.about-hero__stats span:last-child {
+  font-size: 13px;
+  color: var(--ink-muted);
+}
+
+.about-hero__media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 12px 24px rgba(18, 20, 19, 0.14);
+}
+
+.about-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pillar-card {
+  padding: 28px;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  background-color: var(--zinc-card);
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pillar-card__idx {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--lime-text);
+}
+
+.pillar-card h2 {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.pillar-card p {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-body);
+}
+
+.about-split {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.about-split__media {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--rule-dark-strong);
+}
+
+.about-split__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.about-quote {
+  padding-top: 32px;
+  border-top: 1px solid var(--rule-dark-strong);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.about-quote blockquote {
+  margin: 0;
+  max-width: 680px;
+}
+
+.about-quote p {
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.45;
+  color: var(--ink-light);
+  margin-bottom: 12px;
+}
+
+.about-quote footer {
+  font-size: 13px;
+  color: var(--ink-light-muted);
+}
+
+@media (max-width: 900px) {
+
+  .about-hero__inner,
+  .pillars-grid,
+  .about-split {
+    grid-template-columns: 1fr;
+  }
 }

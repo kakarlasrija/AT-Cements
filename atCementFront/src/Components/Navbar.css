@@ -1,27 +1,180 @@
-.pageNames {
-  display: inline-block;
-  position: relative;
-  transition: color 0.2s ease;
-}
-
-.pageNames:hover {
-  color: #f59e0b !important;
-}
-
-.pageNames:after {
-  content: '';
-  position: absolute;
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 900;
   width: 100%;
-  transform: scaleX(0);
-  height: 2px;
-  bottom: -4px;
-  left: 0;
-  background-color: #f59e0b;
-  transform-origin: bottom right;
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  background-color: var(--gunmetal-deep);
+  border-bottom: 1px solid var(--rule-dark);
 }
 
-.pageNames:hover:after {
-  transform: scaleX(1);
-  transform-origin: bottom left;
+.site-header__inner {
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-mark__text {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-light);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.site-nav__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 20px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-light-muted);
+  text-decoration: none;
+  border-left: 1px solid var(--rule-dark);
+  transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.site-nav__link:last-child {
+  border-right: 1px solid var(--rule-dark);
+}
+
+.site-nav__link:hover {
+  color: var(--ink-light);
+  background-color: var(--gunmetal-surface);
+}
+
+.site-nav__link.is-active {
+  color: var(--lime);
+  background-color: var(--gunmetal);
+}
+
+.site-nav__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--lime);
+}
+
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nav-text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--r-sm);
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--ink-light-muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease), background-color var(--t-fast) var(--ease);
+}
+
+.nav-text-action:hover {
+  color: var(--ink-light);
+  background-color: var(--gunmetal-surface);
+}
+
+.nav-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--lime);
+  background-color: var(--lime);
+  color: var(--lime-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.nav-cart-btn:hover {
+  background-color: var(--lime-hover);
+  transform: translateY(-1px);
+}
+
+.nav-menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--rule-dark-strong);
+  background-color: var(--gunmetal-surface);
+  color: var(--ink-light);
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+  background-color: var(--gunmetal-deep);
+  border-top: 1px solid var(--rule-dark);
+}
+
+.mobile-drawer__inner {
+  display: flex;
+  flex-direction: column;
+  padding-top: 12px;
+  padding-bottom: 20px;
+}
+
+.mobile-drawer__link {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-light);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rule-dark);
+}
+
+.mobile-drawer__divider {
+  height: 12px;
+}
+
+@media (max-width: 768px) {
+  .site-nav,
+  .nav-text-action {
+    display: none;
+  }
+
+  .nav-menu-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-drawer {
+    display: block;
+  }
 }

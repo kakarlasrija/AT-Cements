@@ -1,47 +1,99 @@
 import React from "react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
+import powderPhoto from "../Images/aboutcement.jpg";
+import mortarPhoto from "../Images/aboutcement1.jpg";
+import millOps from "../Images/mill_operations.jpg";
 import "./About.css";
+
+const PILLARS = [
+  {
+    index: "01",
+    title: "Authorized mill sourcing",
+    body: "Every bag comes directly from certified manufacturing lines with verified BIS standards across OPC 53, PPC, slag, and white masonry grades.",
+  },
+  {
+    index: "02",
+    title: "27+ years of operations",
+    body: "Led by Mr. Koteswara Rao, our supply desk brings over two decades of grade selection, batch logistics, and site scheduling expertise.",
+  },
+  {
+    index: "03",
+    title: "Direct contractor supply",
+    body: "From independent residential builders to multi-tower developers, we remove broker markups and deliver sealed stock on a predictable schedule.",
+  },
+];
 
 export default function About() {
   return (
-    <div className="about">
-      <span className="aboutHeader"><b>About Us</b></span>
-      <div className="details">
-        <div className="content">
-      <div>
-        <h4>Welcome to our <span className="store"><b>AT Cements Store</b></span></h4>
-        <p><b>We are a leading supplier of high-quality cement products for all your
-          construction needs. Our company is committed to providing our
-          customers with the best possible service, and we take pride in
-          offering a wide range of cement products at competitive prices.</b>
-        </p>
-        <p><b> We understand the importance of reliable and durable building
-          materials. That's why we source our cement from reputable
-          manufacturers and ensure that it meets all relevant standards and
-          regulations.</b>
-        </p>
-        <p><b>Company Head <span style={{color: "#FFD700",}}>Mr. Koteswara Rao</span> has a 27 years of experience in
-          the Cement industry.</b>
-        </p>
-        <p><b>We are a trusted supplier of high-quality cement for both commercial
-          and residential use. we have developed a strong reputation for
-          reliability, consistency, and excellence. Our team of experts is
-          dedicated to helping you find the right cement products to meet your
-          specific needs, whether you are a homeowner or a contractor.</b>
-          
-        </p>
-        <p><b>We believe in delivering only the best quality products and ensuring
-          that your order is delivered to you in a timely and efficient manner.</b>
-          
-        </p>
-        <p><b>Our commitment to customer satisfaction means that we are always
-          available to answer your questions and provide expert advice on
-          product selection and usage.</b>
-          
-        </p>
-        <p><b>Thank you for choosing us as your trusted cement supplier.we look forward to working with you!</b></p>
-      </div>
-      </div>
-      </div>
+    <div className="about-page">
+      <section className="about-hero">
+        <div className="wrap about-hero__inner">
+          <div className="about-hero__copy">
+            <span className="spec-tag spec-tag--accent">Operations & heritage</span>
+            <h1>Built on material consistency and direct supply</h1>
+            <p>
+              AT Cements connects construction sites directly with authorized cement mills across South India, combining transparent wholesale rates with dependable regional terminal dispatch.
+            </p>
+            <div className="about-hero__stats">
+              <div>
+                <span className="mono">27+</span>
+                <span>Years in supply</span>
+              </div>
+              <div>
+                <span className="mono">7.0 MTPA</span>
+                <span>Network capacity</span>
+              </div>
+              <div>
+                <span className="mono">10 mills</span>
+                <span>Stocked brands</span>
+              </div>
+            </div>
+          </div>
+          <div className="about-hero__media">
+            <img src={powderPhoto} alt="Fine grey Portland cement powder held in hands" />
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="wrap">
+          <div className="pillars-grid">
+            {PILLARS.map((item) => (
+              <div className="pillar-card" key={item.index}>
+                <span className="mono pillar-card__idx">{item.index}</span>
+                <h2>{item.title}</h2>
+                <p>{item.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section section--deep">
+        <div className="wrap about-split">
+          <div className="about-split__media">
+            <img src={mortarPhoto} alt="Freshly mixed grey cement mortar on steel trowel" />
+          </div>
+          <div className="about-split__media">
+            <img src={millOps} alt="Cement grinding plant and bulk tanker truck" />
+          </div>
+        </div>
+
+        <div className="wrap about-quote">
+          <blockquote>
+            <p>
+              Our commitment is straightforward: supply verified cement grades directly from the mill, keep packaging sealed, and deliver when the concrete crew is ready.
+            </p>
+            <footer>Mr. Koteswara Rao — Head of Operations</footer>
+          </blockquote>
+
+          <Link to="/products" className="btn-primary">
+            Explore catalog
+            <ArrowRight size={16} strokeWidth={1.6} />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

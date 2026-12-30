@@ -35,7 +35,7 @@ public class Product {
   private Integer BagQuantity;
 
   @JsonIgnore
-  @ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+  @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "category_id")
   Category category;
 

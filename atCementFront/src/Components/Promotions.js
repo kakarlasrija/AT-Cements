@@ -1,72 +1,34 @@
-import { Box, styled } from "@mui/system";
-import { Slide, Typography } from "@mui/material";
-import { useEffect, useRef, useState } from "react";
+import React from "react";
 
-export const PromotionsContainer = styled(Box)(({ theme }) => ({
-  [theme.breakpoints.up("md")]: {
-    padding: "20px 0px 20px 0px",
-  },
-  display: "flex",
-  justifyContent: "center",
-  alignItems: "center",
-  padding: "10px 0px 10px 0px",
-  overflow: "hidden",
-}));
-
-export const MessageText = styled(Typography)(({ theme }) => ({
-  fontFamily: '"Montez", "cursive"',
-  [theme.breakpoints.up("md")]: {
-    fontSize: "10rem",
-  },
-  color: "#C71585",
-  fontSize: "10rem",
-}));
-
-const messages = [
-  "10% off on your first order!",
-  "Summer sale starts now, hurry up :) ",
-  "Buy Cement Online at Wholesae Price  :)",
-];
 export default function Promotions() {
-  const containerRef = useRef();
-  const [show, setShow] = useState(true);
-  const [messageIndex, setMessageIndex] = useState(0);
-  useEffect(() => {
-    setTimeout(() => {
-      setShow(false);
-    }, 3000);
-    const intervalId = setInterval(() => {
-      // get next message
-      setMessageIndex((i) => (i + 1) % messages.length);
-
-      // slide the message in
-      setShow(true);
-
-      setTimeout(() => {
-        setShow(false);
-      }, 3000);
-    }, 4000);
-
-    return () => {
-      clearInterval(intervalId);
-    };
-  }, []);
-
   return (
-    <PromotionsContainer ref={containerRef} overflow="hidden">
-      <Slide
-        direction={show ? "left" : "right"}
-        in={show}
-        container={containerRef.current}
-        timeout={{
-          enter: 600,
-          exit: 70,
+    <div
+      style={{
+        backgroundColor: "var(--lime)",
+        color: "var(--lime-ink)",
+        borderBottom: "1px solid var(--rule)",
+        minHeight: "36px",
+        display: "flex",
+        alignItems: "center",
+      }}
+    >
+      <div
+        className="wrap mono"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: "16px",
+          paddingTop: "8px",
+          paddingBottom: "8px",
+          fontSize: "12px",
+          fontWeight: 500,
+          flexWrap: "wrap",
         }}
       >
-        <Box display="flex" justifyContent="center" alignItems="center">
-          <MessageText><b><i>{messages[messageIndex]}</i></b></MessageText>
-        </Box>
-      </Slide>
-    </PromotionsContainer>
+        <span>LIVE DISPATCH · FREE FREIGHT ON ORDERS ≥ ₹20,000</span>
+        <span>HYDERABAD 3.5 MTPA · VIZAG 2.0 MTPA · CHENNAI 1.5 MTPA</span>
+      </div>
+    </div>
   );
 }

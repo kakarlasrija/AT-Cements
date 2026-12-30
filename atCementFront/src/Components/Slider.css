@@ -1,28 +1,78 @@
-.brand {
+.brands-band {
+  background-color: var(--zinc-deep);
+  border-bottom: 1px solid var(--rule);
+  padding: 56px 0;
+}
+
+.brands-band__header {
   display: flex;
-  flex: 1;
-  width: 100%;
-  justify-content: center;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.brands-band__title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-dark);
+}
+
+.brands-band__meta {
+  font-size: 12px;
+  color: var(--ink-body);
+}
+
+.brands-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-top: 1px solid var(--rule-strong);
+  border-left: 1px solid var(--rule-strong);
+  background-color: var(--zinc-card);
+  border-radius: var(--r-sm);
+  overflow: hidden;
+}
+
+.brand-tile {
+  height: 92px;
+  display: flex;
   align-items: center;
-  text-align: center;
-  flex-direction: column;
+  justify-content: center;
+  padding: 20px 24px;
+  background-color: var(--zinc-card);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  transition: background-color var(--t-fast) var(--ease);
 }
-.Sliderdata {
-  margin: 4%;
+
+.brand-tile:hover {
+  background-color: var(--lime);
 }
-.spanClass {
-  color: rgb(88, 24, 69);
+
+.brand-tile img {
+  max-height: 44px;
+  max-width: 120px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: grayscale(100%) contrast(1.1);
+  opacity: 0.9;
+  transition: filter var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease);
 }
-.Slider {
-  display: flex;
-  text-align: center;
-  width: 100%;
-  background: rgb(244, 196, 232);
-  background: linear-gradient(
-    135deg,
-    rgba(244, 196, 232, 1) 11%,
-    rgba(233, 230, 233, 1) 54%,
-    rgba(247, 202, 169, 1) 100%
-  );
-  flex-direction: column;
+
+.brand-tile:hover img {
+  filter: none;
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .brands-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .brands-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
